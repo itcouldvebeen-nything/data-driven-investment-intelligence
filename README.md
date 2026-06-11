@@ -153,6 +153,3 @@ Edit `config/config.yaml` to adjust:
 
 AIML Cult — Data Science & Investment Analytics
 
-## License
-
-MIT License — For academic/competition use.

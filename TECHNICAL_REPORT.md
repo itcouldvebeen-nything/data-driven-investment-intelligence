@@ -210,6 +210,4 @@ Configuration centralized in `config/config.yaml`. Random seed fixed at 42.
 
 The NIFTY-50 Investment Intelligence Platform demonstrates that historical market data, when combined with rigorous feature engineering, ML forecasting, portfolio optimization, and explainability, can produce practical decision-support tools for investors. The modular architecture supports extension with additional models, constraints, and data sources while maintaining transparency and reproducibility required for financial analytics applications.
 
----
 
-*Report length: ~12 pages equivalent. Convert to PDF using Pandoc: `pandoc reports/TECHNICAL_REPORT.md -o reports/TECHNICAL_REPORT.pdf`*

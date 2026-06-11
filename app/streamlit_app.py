@@ -172,11 +172,11 @@ def render_overview(df, predictor):
     c1, c2 = st.columns(2)
     with c1:
         selected = st.selectbox("Select stock for chart", sorted(df["Symbol"].unique()), key="overview_stock")
-        st.plotly_chart(plot_price_history(df, selected), use_container_width=True)
+        st.plotly_chart(plot_price_history(df, selected), width='stretch')
     with c2:
         sector_fig = plot_sector_performance(df)
         if sector_fig:
-            st.plotly_chart(sector_fig, use_container_width=True)
+            st.plotly_chart(sector_fig, width='stretch')
         else:
             st.info("Sector metadata not available.")
 
@@ -213,13 +213,13 @@ def render_predictor(df, predictor, symbols, config):
                     f'{horizon} trading days based on momentum, volatility, and volume patterns.</div>',
                     unsafe_allow_html=True)
 
-    st.plotly_chart(plot_price_history(df, symbol), use_container_width=True)
+    st.plotly_chart(plot_price_history(df, symbol), width='stretch')
 
     st.subheader("Feature Importance")
     imp = predictor.feature_importance().head(15)
     fig = px.bar(imp, x="importance", y="feature", orientation="h", title="Top Predictive Features")
     fig.update_layout(height=450, yaxis={"categoryorder": "total ascending"})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
     if predictor.metrics:
         with st.expander("Model Evaluation Metrics"):
@@ -281,11 +281,11 @@ def render_portfolio(df, config):
 
     c1, c2 = st.columns([1, 1])
     with c1:
-        st.plotly_chart(plot_portfolio_pie(p.weights), use_container_width=True)
+        st.plotly_chart(plot_portfolio_pie(p.weights), width='stretch')
     with c2:
         alloc_df = pd.DataFrame(list(p.weights.items()), columns=["Stock", "Weight"])
         alloc_df["Weight"] = alloc_df["Weight"].apply(lambda x: f"{x:.2%}")
-        st.dataframe(alloc_df, use_container_width=True, hide_index=True)
+        st.dataframe(alloc_df, width='stretch', hide_index=True)
 
     st.markdown(f'<div class="insight-box">{p.justification}</div>', unsafe_allow_html=True)
 
@@ -296,7 +296,7 @@ def render_portfolio(df, config):
     ])
     fig = px.bar(compare, x="Profile", y=["Return", "Volatility", "Sharpe"], barmode="group",
                  title="Portfolio Profile Comparison")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 
 def render_risk(df, config, symbols):
@@ -328,17 +328,17 @@ def render_risk(df, config, symbols):
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=stock["Date"], y=drawdown, fill="tozeroy", name="Drawdown"))
         fig.update_layout(title=f"{symbol} Drawdown History", yaxis_tickformat=".0%")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
     else:
         risk_df = assessor.assess_all_stocks(df)
-        st.plotly_chart(plot_risk_comparison(risk_df), use_container_width=True)
+        st.plotly_chart(plot_risk_comparison(risk_df), width='stretch')
         st.dataframe(
             risk_df.style.format({
                 "volatility": "{:.2%}", "annualized_return": "{:.2%}",
                 "max_drawdown": "{:.2%}", "var_95": "{:.2%}", "cvar_95": "{:.2%}",
                 "sharpe_ratio": "{:.2f}", "sortino_ratio": "{:.2f}",
             }),
-            use_container_width=True, hide_index=True,
+            width='stretch', hide_index=True,
         )
 
 
@@ -365,8 +365,8 @@ def render_anomalies(df, config):
             hover_data=["Symbol", "Close", "volatility_21"],
             title="Detected Market Anomalies",
         )
-        st.plotly_chart(fig, use_container_width=True)
-        st.dataframe(anomalies, use_container_width=True, hide_index=True)
+        st.plotly_chart(fig, width='stretch')
+        st.dataframe(anomalies, width='stretch', hide_index=True)
     else:
         st.info("No anomalies detected with current parameters.")
 
@@ -393,7 +393,7 @@ def render_personalized(df, config):
     c2.metric("Portfolio Risk", f"{result.volatility:.2%}")
     c3.metric("Sharpe Ratio", f"{result.sharpe_ratio:.2f}")
 
-    st.plotly_chart(plot_portfolio_pie(result.weights), use_container_width=True)
+    st.plotly_chart(plot_portfolio_pie(result.weights), width='stretch')
     st.markdown(f'<div class="insight-box">{result.justification}</div>', unsafe_allow_html=True)
 
 
@@ -423,14 +423,14 @@ def render_explainability(df, predictor, symbols):
     drivers = pd.DataFrame(explanation["top_drivers"])
     fig = px.bar(drivers, x="importance", y="feature", orientation="h", title="Feature Importance Drivers")
     fig.update_layout(height=400, yaxis={"categoryorder": "total ascending"})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
     if "shap_values" in explanation:
         st.subheader("SHAP Values")
         shap_df = pd.DataFrame(explanation["shap_values"])
         fig = px.bar(shap_df, x="shap_value", y="feature", orientation="h", color="shap_value",
                      color_continuous_scale="RdBu", title="SHAP Feature Contributions")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
 
 if __name__ == "__main__":
