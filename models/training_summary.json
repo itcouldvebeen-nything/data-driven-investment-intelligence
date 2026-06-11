@@ -1,0 +1,20 @@
+{
+  "model_metrics": {
+    "regression": {
+      "mae": 0.03542189749078862,
+      "rmse": 0.04572072281439068,
+      "r2": -0.006018118934142613,
+      "mape": 133.7337601751904
+    },
+    "classification": {
+      "accuracy": 0.502321195415639,
+      "f1": 0.4782509505703422,
+      "directional_accuracy": 0.502321195415639
+    },
+    "train_samples": 220393,
+    "test_samples": 55144
+  },
+  "portfolio_count": 3,
+  "stocks_analyzed": 50,
+  "anomalies_detected": 50
+}
